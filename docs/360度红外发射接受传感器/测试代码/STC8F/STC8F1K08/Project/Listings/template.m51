@@ -1,0 +1,461 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    08/13/2020  15:36:22  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\main.obj, .\Objects\uart.obj, .\Objects\led.obj, .\Objects\
+>> infrared.obj TO .\Objects\template PRINT (.\Listings\template.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: LARGE
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\main.obj (MAIN)
+  .\Objects\uart.obj (UART)
+  .\Objects\led.obj (LED)
+  .\Objects\infrared.obj (INFRARED)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?ULSHR)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?LSHL)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?LSTXDATA)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?LSTKXDATA)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?ICALL)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (PRINTF)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?CLDPTR)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?CLDOPTR)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?CSTPTR)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?PLDIXDATA)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?PSTXDATA)
+  C:\KEIL_V5\C51\LIB\C51L.LIB (?C?CCASE)
+
+
+LINK MAP OF MODULE:  .\Objects\template (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            REG     0008H     0008H     ABSOLUTE     "REG BANK 1"
+            DATA    0010H     0005H     UNIT         _DATA_GROUP_
+                    0015H     000BH                  *** GAP ***
+            BIT     0020H.0   0001H.1   UNIT         _BIT_GROUP_
+                    0021H.1   0000H.7                *** GAP ***
+            IDATA   0022H     0001H     UNIT         ?STACK
+
+            * * * * * * *  X D A T A   M E M O R Y  * * * * * * *
+            XDATA   0000H     002FH     UNIT         _XDATA_GROUP_
+            XDATA   002FH     0009H     UNIT         ?XD?INFRARED
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+            CODE    0006H     0014H     UNIT         ?PR?TM1_ISR?INFRARED
+                    001AH     0001H                  *** GAP ***
+            CODE    001BH     0003H     ABSOLUTE     
+                    001EH     0005H                  *** GAP ***
+            CODE    0023H     0003H     ABSOLUTE     
+            CODE    0026H     0365H     UNIT         ?PR?PRINTF?PRINTF
+            CODE    038BH     01BAH     UNIT         ?PR?INT0_ISR?INFRARED
+            CODE    0545H     0107H     UNIT         ?C?LIB_CODE
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/13/2020  15:36:22  PAGE 2
+
+
+            CODE    064CH     002DH     UNIT         ?PR?_INFRARED_CALLBACK?MAIN
+            CODE    0679H     002DH     UNIT         ?CO?MAIN
+            CODE    06A6H     0020H     UNIT         ?PR?_INFRARED_INIT?INFRARED
+            CODE    06C6H     000FH     UNIT         ?PR?INITHARDWARE?MAIN
+            CODE    06D5H     000EH     UNIT         ?PR?MAIN?MAIN
+            CODE    06E3H     000DH     UNIT         ?PR?UART_INIT?UART
+            CODE    06F0H     000CH     UNIT         ?C_C51STARTUP
+            CODE    06FCH     000BH     UNIT         ?PR?UARTISR?UART
+            CODE    0707H     000BH     UNIT         ?PR?_LED_ONOFF?LED
+            CODE    0712H     000AH     UNIT         ?PR?_PUTCHAR?UART
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\template (?C_STARTUP)
+
+
+SEGMENT                                BIT_GROUP          DATA_GROUP          XDATA_GROUP
+  +--> CALLED SEGMENT               START    LENGTH     START    LENGTH     START    LENGTH
+-------------------------------------------------------------------------------------------
+?C_C51STARTUP                       -----    -----      -----    -----      -----    -----
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN                       -----    -----      -----    -----      -----    -----
+  +--> ?PR?INITHARDWARE?MAIN
+  +--> ?CO?MAIN
+  +--> ?PR?PRINTF?PRINTF
+
+?PR?INITHARDWARE?MAIN               -----    -----      -----    -----      -----    -----
+  +--> ?PR?UART_INIT?UART
+  +--> ?PR?_INFRARED_CALLBACK?MAIN
+  +--> ?PR?_INFRARED_INIT?INFRARED
+
+?PR?_INFRARED_CALLBACK?MAIN         -----    -----      -----    -----      0000H    0001H
+  +--> ?CO?MAIN
+  +--> ?PR?PRINTF?PRINTF
+  +--> ?PR?_LED_ONOFF?LED
+
+?PR?PRINTF?PRINTF                   0020H.0  0001H.1    0010H    0005H      0001H    0028H
+  +--> ?PR?_PUTCHAR?UART
+
+*** NEW ROOT ***************************************************
+
+?PR?INT0_ISR?INFRARED               -----    -----      -----    -----      0029H    0006H
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\template (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:06F0H         SEGMENT       ?C_C51STARTUP
+  I:0022H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/13/2020  15:36:22  PAGE 3
+
+
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:06F3H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:06F0H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:06F0H         LINE#         133
+  C:06F2H         LINE#         134
+  C:06F3H         LINE#         135
+  C:06F4H         LINE#         136
+  C:06F6H         LINE#         185
+  C:06F9H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:064CH         PUBLIC        _Infrared_Callback
+  D:00D8H         PUBLIC        CCON
+  C:06D5H         PUBLIC        main
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  C:06C6H         PUBLIC        InitHardware
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          _INFRARED_CALLBACK
+  D:0007H         SYMBOL        addr
+  X:0000H         SYMBOL        dat
+  C:064CH         LINE#         5
+  C:0651H         LINE#         6
+  C:0662H         LINE#         7
+  C:066CH         LINE#         8
+  C:066CH         LINE#         9
+  C:0670H         LINE#         10
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/13/2020  15:36:22  PAGE 4
+
+
+  C:0672H         LINE#         11
+  C:0672H         LINE#         12
+  C:0678H         LINE#         13
+  C:0678H         LINE#         14
+  C:0678H         LINE#         15
+  -------         ENDPROC       _INFRARED_CALLBACK
+  -------         PROC          INITHARDWARE
+  C:06C6H         LINE#         18
+  C:06C6H         LINE#         19
+  C:06C9H         LINE#         20
+  C:06D2H         LINE#         21
+  C:06D4H         LINE#         22
+  -------         ENDPROC       INITHARDWARE
+  -------         PROC          MAIN
+  C:06D5H         LINE#         25
+  C:06D5H         LINE#         26
+  C:06D8H         LINE#         27
+  C:06E1H         LINE#         28
+  C:06E1H         LINE#         30
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        UART
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  C:06E3H         PUBLIC        Uart_Init
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:0098H.1       PUBLIC        TI
+  D:00D8H         PUBLIC        CCON
+  D:0099H         PUBLIC        SBUF
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:008EH         PUBLIC        AUXR
+  C:06FCH         PUBLIC        UartIsr
+  D:00D6H         PUBLIC        T2H
+  D:00D7H         PUBLIC        T2L
+  D:00D0H         PUBLIC        PSW
+  C:0712H         PUBLIC        _putchar
+  -------         PROC          UARTISR
+  C:06FCH         LINE#         6
+  C:06FCH         LINE#         7
+  C:06FFH         LINE#         8
+  C:0701H         LINE#         9
+  C:0701H         LINE#         10
+  C:0704H         LINE#         11
+  C:0706H         LINE#         12
+  C:0706H         LINE#         13
+  -------         ENDPROC       UARTISR
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/13/2020  15:36:22  PAGE 5
+
+
+  -------         PROC          UART_INIT
+  C:06E3H         LINE#         15
+  C:06E3H         LINE#         16
+  C:06E6H         LINE#         17
+  C:06E9H         LINE#         18
+  C:06ECH         LINE#         19
+  C:06EFH         LINE#         21
+  -------         ENDPROC       UART_INIT
+  -------         PROC          _PUTCHAR
+  D:0007H         SYMBOL        c
+  C:0712H         LINE#         23
+  C:0712H         LINE#         24
+  C:0714H         LINE#         25
+  C:0717H         LINE#         26
+  C:0719H         LINE#         27
+  C:071BH         LINE#         28
+  -------         ENDPROC       _PUTCHAR
+  -------         ENDMOD        UART
+
+  -------         MODULE        LED
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  C:0707H         PUBLIC        _LED_OnOff
+  D:00B8H         PUBLIC        IP
+  D:00D8H         PUBLIC        CCON
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  B:00C8H.5       PUBLIC        LED
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          _LED_ONOFF
+  D:0006H         SYMBOL        status
+  C:0707H         LINE#         4
+  C:0707H         LINE#         5
+  C:0711H         LINE#         6
+  -------         ENDPROC       _LED_ONOFF
+  -------         ENDMOD        LED
+
+  -------         MODULE        INFRARED
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  X:002FH         PUBLIC        irStr
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/13/2020  15:36:22  PAGE 6
+
+
+  D:00B8H         PUBLIC        IP
+  D:00D8H         PUBLIC        CCON
+  C:06A6H         PUBLIC        _Infrared_Init
+  C:038BH         PUBLIC        INT0_Isr
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  B:00A8H.3       PUBLIC        ET1
+  D:008DH         PUBLIC        TH1
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  D:008BH         PUBLIC        TL1
+  B:0088H.6       PUBLIC        TR1
+  C:0006H         PUBLIC        TM1_Isr
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          INT0_ISR
+  -------         DO            
+  X:0029H         SYMBOL        cnt
+  -------         DO            
+  X:002BH         SYMBOL        addr
+  X:002CH         SYMBOL        addr_neg
+  X:002DH         SYMBOL        dat
+  X:002EH         SYMBOL        dat_neg
+  -------         ENDDO         
+  -------         ENDDO         
+  C:038BH         LINE#         6
+  C:0398H         LINE#         8
+  C:03A9H         LINE#         9
+  C:03A9H         LINE#         10
+  C:03AFH         LINE#         11
+  C:03B2H         LINE#         12
+  C:03B5H         LINE#         13
+  C:03B7H         LINE#         14
+  C:03BAH         LINE#         15
+  C:03BAH         LINE#         16
+  C:03CEH         LINE#         17
+  C:03E7H         LINE#         18
+  C:03EAH         LINE#         19
+  C:03EDH         LINE#         20
+  C:03F2H         LINE#         21
+  C:03FAH         LINE#         22
+  C:0400H         LINE#         23
+  C:0403H         LINE#         29
+  C:0403H         LINE#         30
+  C:0417H         LINE#         31
+  C:0440H         LINE#         32
+  C:0442H         LINE#         33
+  C:0447H         LINE#         34
+  C:044AH         LINE#         35
+  C:044AH         LINE#         36
+  C:044DH         LINE#         37
+  C:0450H         LINE#         38
+  C:0469H         LINE#         39
+  C:0482H         LINE#         40
+  C:0499H         LINE#         41
+  C:0499H         LINE#         42
+  C:049FH         LINE#         43
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/13/2020  15:36:22  PAGE 7
+
+
+  C:04ACH         LINE#         45
+  C:04AEH         LINE#         46
+  C:04B3H         LINE#         47
+  C:04CCH         LINE#         48
+  C:04E5H         LINE#         49
+  C:04FDH         LINE#         50
+  C:0508H         LINE#         51
+  C:0526H         LINE#         52
+  C:053AH         LINE#         53
+  C:053AH         LINE#         54
+  C:053AH         LINE#         55
+  C:053AH         LINE#         56
+  C:053AH         LINE#         57
+  C:053AH         LINE#         58
+  -------         ENDPROC       INT0_ISR
+  -------         PROC          TM1_ISR
+  C:0006H         LINE#         60
+  C:000CH         LINE#         61
+  C:000EH         LINE#         62
+  C:0013H         LINE#         63
+  -------         ENDPROC       TM1_ISR
+  -------         PROC          _INFRARED_INIT
+  D:0001H         SYMBOL        cb
+  C:06A6H         LINE#         65
+  C:06A6H         LINE#         66
+  C:06ABH         LINE#         67
+  C:06B6H         LINE#         68
+  C:06B8H         LINE#         69
+  C:06BAH         LINE#         70
+  C:06BDH         LINE#         71
+  C:06C0H         LINE#         72
+  C:06C3H         LINE#         73
+  C:06C5H         LINE#         74
+  -------         ENDPROC       _INFRARED_INIT
+  -------         ENDMOD        INFRARED
+
+  -------         MODULE        ?C?ULSHR
+  C:0545H         PUBLIC        ?C?ULSHR
+  -------         ENDMOD        ?C?ULSHR
+
+  -------         MODULE        ?C?LSHL
+  C:0558H         PUBLIC        ?C?LSHL
+  -------         ENDMOD        ?C?LSHL
+
+  -------         MODULE        ?C?LSTXDATA
+  C:056BH         PUBLIC        ?C?LSTXDATA
+  -------         ENDMOD        ?C?LSTXDATA
+
+  -------         MODULE        ?C?LSTKXDATA
+  C:0577H         PUBLIC        ?C?LSTKXDATA
+  -------         ENDMOD        ?C?LSTKXDATA
+
+  -------         MODULE        ?C?ICALL
+  C:05A8H         PUBLIC        ?C?ICALL
+  C:05ACH         PUBLIC        ?C?ICALL2
+  -------         ENDMOD        ?C?ICALL
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  08/13/2020  15:36:22  PAGE 8
+
+
+  -------         MODULE        PRINTF
+  X:0001H         PUBLIC        ?_PRINTF517?BYTE
+  X:0001H         PUBLIC        ?_PRINTF?BYTE
+  X:0001H         PUBLIC        ?_SPRINTF517?BYTE
+  X:0001H         PUBLIC        ?_SPRINTF?BYTE
+  C:0091H         PUBLIC        _PRINTF
+  C:0091H         PUBLIC        _PRINTF517
+  C:008BH         PUBLIC        _SPRINTF
+  C:008BH         PUBLIC        _SPRINTF517
+  -------         ENDMOD        PRINTF
+
+  -------         MODULE        ?C?CLDPTR
+  C:05AEH         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+  -------         MODULE        ?C?CLDOPTR
+  C:05C7H         PUBLIC        ?C?CLDOPTR
+  -------         ENDMOD        ?C?CLDOPTR
+
+  -------         MODULE        ?C?CSTPTR
+  C:05F4H         PUBLIC        ?C?CSTPTR
+  -------         ENDMOD        ?C?CSTPTR
+
+  -------         MODULE        ?C?PLDIXDATA
+  C:0606H         PUBLIC        ?C?PLDIXDATA
+  -------         ENDMOD        ?C?PLDIXDATA
+
+  -------         MODULE        ?C?PSTXDATA
+  C:061DH         PUBLIC        ?C?PSTXDATA
+  -------         ENDMOD        ?C?PSTXDATA
+
+  -------         MODULE        ?C?CCASE
+  C:0626H         PUBLIC        ?C?CCASE
+  -------         ENDMOD        ?C?CCASE
+
+Program Size: data=23.1 xdata=56 code=1814
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

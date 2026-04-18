@@ -1,0 +1,31 @@
+C51 COMPILER V9.59.0.0   TIMER                                                             09/13/2018 15:13:09 PAGE 1   
+
+
+C51 COMPILER V9.59.0.0, COMPILATION OF MODULE TIMER
+OBJECT MODULE PLACED IN .\Objects\timer.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE ..\Hardware\src\timer.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Hardwar
+                    -e\inc;..\App) DEBUG OBJECTEXTEND PRINT(.\Listings\timer.lst) OBJECT(.\Objects\timer.obj)
+
+line level    source
+
+   1          #include "timer0.h"
+*** WARNING C318 IN LINE 1 OF ..\Hardware\src\timer.c: can't open file 'timer0.h'
+   2          
+   3          void Timer0_Init(void) {
+   4   1              TMOD = 0x00; 
+*** ERROR C202 IN LINE 4 OF ..\Hardware\src\timer.c: 'TMOD': undefined identifier
+   5   1          TL0 = 0x66;
+*** ERROR C202 IN LINE 5 OF ..\Hardware\src\timer.c: 'TL0': undefined identifier
+   6   1          TH0 = 0xfc;
+*** ERROR C202 IN LINE 6 OF ..\Hardware\src\timer.c: 'TH0': undefined identifier
+   7   1          TR0 = 1;
+*** ERROR C202 IN LINE 7 OF ..\Hardware\src\timer.c: 'TR0': undefined identifier
+   8   1          ET0 = 1;
+*** ERROR C202 IN LINE 8 OF ..\Hardware\src\timer.c: 'ET0': undefined identifier
+   9   1          EA = 1;
+*** ERROR C202 IN LINE 9 OF ..\Hardware\src\timer.c: 'EA': undefined identifier
+  10   1      }
+  11          
+  12          
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  6 ERROR(S)

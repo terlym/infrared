@@ -1,0 +1,1 @@
+"..\Hardware\src\nmos.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Hardware\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\nmos.lst) OBJECT(.\Objects\nmos.obj)

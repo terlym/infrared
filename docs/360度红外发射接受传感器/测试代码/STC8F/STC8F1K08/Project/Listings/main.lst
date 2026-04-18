@@ -1,0 +1,55 @@
+C51 COMPILER V9.59.0.0   MAIN                                                              08/13/2020 15:36:22 PAGE 1   
+
+
+C51 COMPILER V9.59.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE ..\App\main.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Hardware\inc;..\A
+                    -pp;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\main.lst) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include "type.h"
+   2          #include "hardware.h"
+   3          
+   4          //红外接受回调函数
+   5          void Infrared_Callback(uint8_t addr, uint8_t dat) {
+   6   1              printf("addr = %02bx, dat = %02bx\r\n", addr, dat);
+   7   1              switch (dat) {
+   8   2                      case 0x00:
+   9   2                              LED_OnOff(true);
+  10   2                              break;
+  11   2                      case 0x01:
+  12   2                              LED_OnOff(false);
+  13   2                              break;
+  14   2              }
+  15   1      }
+  16          
+  17          //硬件初始化
+  18          void InitHardware(void) {
+  19   1              Uart_Init();
+  20   1              Infrared_Init(Infrared_Callback);
+  21   1              EA = 1;
+  22   1      }
+  23          
+  24          //主函数
+  25          void main() {
+  26   1              InitHardware();
+  27   1              printf("Software start\r\n");
+  28   1              while (1) {
+  29   2      
+  30   2              }
+  31   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     74    ----
+   CONSTANT SIZE    =     45    ----
+   XDATA SIZE       =   ----       1
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

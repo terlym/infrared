@@ -1,0 +1,1 @@
+"..\CMT2300\src\cmt2300.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Hardware\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\cmt2300.lst) OBJECT(.\Objects\cmt2300.obj)

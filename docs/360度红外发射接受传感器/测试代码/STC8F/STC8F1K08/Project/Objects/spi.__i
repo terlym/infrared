@@ -1,0 +1,1 @@
+"..\CMT2300\src\spi.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Hardware\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\spi.lst) OBJECT(.\Objects\spi.obj)

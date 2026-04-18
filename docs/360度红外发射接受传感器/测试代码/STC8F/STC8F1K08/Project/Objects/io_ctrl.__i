@@ -1,0 +1,1 @@
+"..\Hardware\src\io_ctrl.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Hardware\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\io_ctrl.lst) OBJECT(.\Objects\io_ctrl.obj)

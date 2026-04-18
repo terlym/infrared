@@ -1,0 +1,715 @@
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 1   
+
+
+C51 COMPILER V9.56.0.0, COMPILATION OF MODULE CMT2300
+OBJECT MODULE PLACED IN .\Objects\cmt2300.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE ..\CMT2300\src\cmt2300.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Hardwa
+                    -re\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\cmt2300.lst) OBJECT(.\Objects\cmt2300.obj)
+
+line level    source
+
+   1          #include "cmt2300.h"
+   2          #include "cmt2300_hal.h"
+   3          #include "cmt2300_defs.h"
+   4          #include "timer0.h"
+   5          
+   6          /*! ********************************************************
+   7          * @name    Cmt2300_SoftReset
+   8          * @desc    Soft reset.
+   9          * *********************************************************/
+  10          void Cmt2300_SoftReset(void)
+  11          {
+  12   1          Cmt2300_WriteReg(0x7F, 0xFF);
+  13   1      }
+  14          
+  15          /*! ********************************************************
+  16          * @name    Cmt2300_GetChipStatus
+  17          * @desc    Get the chip status.
+  18          * @return
+  19          *          CMT2300_STA_PUP
+  20          *          CMT2300_STA_SLEEP
+  21          *          CMT2300_STA_STBY
+  22          *          CMT2300_STA_RFS
+  23          *          CMT2300_STA_TFS
+  24          *          CMT2300_STA_RX
+  25          *          CMT2300_STA_TX
+  26          *          CMT2300_STA_EEPROM
+  27          *          CMT2300_STA_CAL
+  28          * *********************************************************/
+  29          uint8_t Cmt2300_GetChipStatus(void)
+  30          {
+  31   1          return  Cmt2300_ReadReg(CMT2300_CUS_MODE_STA) & CMT2300_MASK_CHIP_MODE_STA;
+  32   1      }
+  33          
+  34          /*! ********************************************************
+  35          * @name    Cmt2300_GetChipStatus
+  36          * @desc    Wait the chip status, and 50*200 us as timeout.
+  37          * @param   nStatus: the chip status
+  38          * @return  TRUE or FALSE
+  39          * *********************************************************/
+  40          bool Cmt2300_WaitChipStatus(uint8_t nStatus)
+  41          {
+  42   1          uint8_t i;
+  43   1      
+  44   1          for(i=0; i<50; i++) 
+  45   1              {
+  46   2              if(nStatus==Cmt2300_GetChipStatus())
+  47   2                  return TRUE;
+  48   2                       //delay_us(200);
+  49   2                      delay_ms(1);
+  50   2          }
+  51   1      
+  52   1          return FALSE;
+  53   1      }
+  54          
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 2   
+
+  55          /*! ********************************************************
+  56          * @name    Cmt2300_GoSleep
+  57          * @desc    Entry SLEEP mode.
+  58          * @return  TRUE or FALSE
+  59          * *********************************************************/
+  60          bool Cmt2300_GoSleep(void)
+  61          {
+  62   1          Cmt2300_WriteReg(CMT2300_CUS_MODE_CTL, CMT2300_GO_SLEEP);
+  63   1          return Cmt2300_WaitChipStatus(CMT2300_STA_SLEEP);
+  64   1      }
+  65          
+  66          /*! ********************************************************
+  67          * @name    Cmt2300_GoStby
+  68          * @desc    Entry Sleep mode.
+  69          * @return  TRUE or FALSE
+  70          * *********************************************************/
+  71          bool Cmt2300_GoStby(void)
+  72          {
+  73   1          Cmt2300_WriteReg(CMT2300_CUS_MODE_CTL, CMT2300_GO_STBY);
+  74   1          return Cmt2300_WaitChipStatus(CMT2300_STA_STBY);
+  75   1      }
+  76          
+  77          /*! ********************************************************
+  78          * @name    Cmt2300_GoTFS
+  79          * @desc    Entry TFS mode.
+  80          * @return  TRUE or FALSE
+  81          * *********************************************************/
+  82          bool Cmt2300_GoTFS(void)
+  83          {
+  84   1          Cmt2300_WriteReg(CMT2300_CUS_MODE_CTL, CMT2300_GO_TFS);
+  85   1          return Cmt2300_WaitChipStatus(CMT2300_STA_TFS);
+  86   1      }
+  87          
+  88          /*! ********************************************************
+  89          * @name    Cmt2300_GoRFS
+  90          * @desc    Entry RFS mode.
+  91          * @return  TRUE or FALSE
+  92          * *********************************************************/
+  93          bool Cmt2300_GoRFS(void)
+  94          {
+  95   1          Cmt2300_WriteReg(CMT2300_CUS_MODE_CTL, CMT2300_GO_RFS);
+  96   1          return Cmt2300_WaitChipStatus(CMT2300_STA_RFS);
+  97   1      }
+  98          
+  99          /*! ********************************************************
+ 100          * @name    Cmt2300_GoTx
+ 101          * @desc    Entry Tx mode.
+ 102          * @return  TRUE or FALSE
+ 103          * *********************************************************/
+ 104          bool Cmt2300_GoTx(void)
+ 105          {
+ 106   1          Cmt2300_WriteReg(CMT2300_CUS_MODE_CTL, CMT2300_GO_TX);
+ 107   1          return Cmt2300_WaitChipStatus(CMT2300_STA_TX);
+ 108   1      }
+ 109          
+ 110          /*! ********************************************************
+ 111          * @name    Cmt2300_GoRx
+ 112          * @desc    Entry Rx mode.
+ 113          * @return  TRUE or FALSE
+ 114          * *********************************************************/
+ 115          bool Cmt2300_GoRx(void)
+ 116          {
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 3   
+
+ 117   1          Cmt2300_WriteReg(CMT2300_CUS_MODE_CTL, CMT2300_GO_RX);
+ 118   1          return Cmt2300_WaitChipStatus(CMT2300_STA_RX);
+ 119   1      }
+ 120          
+ 121          /*! ********************************************************
+ 122          * @name    Cmt2300_ConfigGpio
+ 123          * @desc    Config GPIO pins mode.
+ 124          * @param   nGpioSel: GPIO1_SEL | GPIO2_SEL | GPIO3_SEL | GPIO4_SEL
+ 125          *          GPIO1_SEL:
+ 126          *            CMT2300_GPIO1_SEL_DOUT/DIN 
+ 127          *            CMT2300_GPIO1_SEL_INT1
+ 128          *            CMT2300_GPIO1_SEL_INT2 
+ 129          *            CMT2300_GPIO1_SEL_DCLK
+ 130          *
+ 131          *          GPIO2_SEL:
+ 132          *            CMT2300_GPIO2_SEL_INT1 
+ 133          *            CMT2300_GPIO2_SEL_INT2
+ 134          *            CMT2300_GPIO2_SEL_DOUT/DIN 
+ 135          *            CMT2300_GPIO2_SEL_DCLK
+ 136          *
+ 137          *          GPIO3_SEL:
+ 138          *            CMT2300_GPIO3_SEL_CLKO 
+ 139          *            CMT2300_GPIO3_SEL_DOUT/DIN
+ 140          *            CMT2300_GPIO3_SEL_INT2 
+ 141          *            CMT2300_GPIO3_SEL_DCLK
+ 142          *
+ 143          *          GPIO4_SEL:
+ 144          *            CMT2300_GPIO4_SEL_RSTIN 
+ 145          *            CMT2300_GPIO4_SEL_INT1
+ 146          *            CMT2300_GPIO4_SEL_DOUT 
+ 147          *            CMT2300_GPIO4_SEL_DCLK
+ 148          * *********************************************************/
+ 149          void Cmt2300_ConfigGpio(uint8_t nGpioSel)
+ 150          {
+ 151   1          Cmt2300_WriteReg(CMT2300_CUS_IO_SEL, nGpioSel);
+ 152   1      }
+ 153          
+ 154          /*! ********************************************************
+ 155          * @name    Cmt2300_ConfigInterrupt
+ 156          * @desc    Config interrupt on INT1 and INT2.
+ 157          * @param   nInt1Sel, nInt2Sel
+ 158          *            CMT2300_INT_SEL_RX_ACTIVE
+ 159          *            CMT2300_INT_SEL_TX_ACTIVE
+ 160          *            CMT2300_INT_SEL_RSSI_VLD
+ 161          *            CMT2300_INT_SEL_PREAM_OK
+ 162          *            CMT2300_INT_SEL_SYNC_OK
+ 163          *            CMT2300_INT_SEL_NODE_OK
+ 164          *            CMT2300_INT_SEL_CRC_OK
+ 165          *            CMT2300_INT_SEL_PKT_OK
+ 166          *            CMT2300_INT_SEL_SL_TMO
+ 167          *            CMT2300_INT_SEL_RX_TMO
+ 168          *            CMT2300_INT_SEL_TX_DONE
+ 169          *            CMT2300_INT_SEL_RX_FIFO_NMTY
+ 170          *            CMT2300_INT_SEL_RX_FIFO_TH
+ 171          *            CMT2300_INT_SEL_RX_FIFO_FULL
+ 172          *            CMT2300_INT_SEL_RX_FIFO_WBYTE
+ 173          *            CMT2300_INT_SEL_RX_FIFO_OVF
+ 174          *            CMT2300_INT_SEL_TX_FIFO_NMTY
+ 175          *            CMT2300_INT_SEL_TX_FIFO_TH
+ 176          *            CMT2300_INT_SEL_TX_FIFO_FULL
+ 177          *            CMT2300_INT_SEL_STATE_IS_STBY
+ 178          *            CMT2300_INT_SEL_STATE_IS_FS
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 4   
+
+ 179          *            CMT2300_INT_SEL_STATE_IS_RX
+ 180          *            CMT2300_INT_SEL_STATE_IS_TX
+ 181          *            CMT2300_INT_SEL_LED
+ 182          *            CMT2300_INT_SEL_TRX_ACTIVE
+ 183          *            CMT2300_INT_SEL_PKT_DONE
+ 184          * *********************************************************/
+ 185          void Cmt2300_ConfigInterrupt(uint8_t nInt1Sel, uint8_t nInt2Sel)
+ 186          {
+ 187   1          nInt1Sel &= CMT2300_MASK_INT1_SEL;
+ 188   1          nInt1Sel |= (~CMT2300_MASK_INT1_SEL) & Cmt2300_ReadReg(CMT2300_CUS_INT1_CTL);
+ 189   1          Cmt2300_WriteReg(CMT2300_CUS_INT1_CTL, nInt1Sel);
+ 190   1      
+ 191   1          nInt2Sel &= CMT2300_MASK_INT2_SEL;
+ 192   1          nInt2Sel |= (~CMT2300_MASK_INT2_SEL) & Cmt2300_ReadReg(CMT2300_CUS_INT2_CTL);
+ 193   1          Cmt2300_WriteReg(CMT2300_CUS_INT2_CTL, nInt2Sel);
+ 194   1      }
+ 195          
+ 196          /*! ********************************************************
+ 197          * @name    Cmt2300_SetInterruptPolar
+ 198          * @desc    Set the polarity of the interrupt.
+ 199          * @param   bEnable(TRUE): active-high (default)
+ 200          *          bEnable(FALSE): active-low
+ 201          * *********************************************************/
+ 202          void Cmt2300_SetInterruptPolar(bool bActiveHigh)
+ 203          {
+ 204   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_INT1_CTL);
+ 205   1      
+ 206   1          if(bActiveHigh)
+ 207   1              tmp &= ~CMT2300_MASK_INT_POLAR;
+ 208   1          else
+ 209   1              tmp |= CMT2300_MASK_INT_POLAR;
+ 210   1      
+ 211   1          Cmt2300_WriteReg(CMT2300_CUS_INT1_CTL, tmp);
+ 212   1      }
+ 213          
+ 214          /*! ********************************************************
+ 215          * @name    Cmt2300_SetFifoThreshold
+ 216          * @desc    Set FIFO threshold.
+ 217          * @param   nFifoThreshold
+ 218          * *********************************************************/
+ 219          void Cmt2300_SetFifoThreshold(uint8_t nFifoThreshold)
+ 220          { 
+ 221   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_PKT29);
+ 222   1          
+ 223   1          tmp &= ~CMT2300_MASK_FIFO_TH;
+ 224   1          tmp |= nFifoThreshold & CMT2300_MASK_FIFO_TH;
+ 225   1          
+ 226   1          Cmt2300_WriteReg(CMT2300_CUS_PKT29, tmp);
+ 227   1      }
+ 228          
+ 229          /*! ********************************************************
+ 230          * @name    Cmt2300_EnableAntennaSwitch
+ 231          * @desc    Enable antenna switch, output TX_ACTIVE/RX_ACTIVE
+ 232          *          via GPIO1/GPIO2.
+ 233          * @param   nMode 
+ 234          *            0: RF_SWT1_EN=1, RF_SWT2_EN=0
+ 235          *               GPIO1: RX_ACTIVE, GPIO2: TX_ACTIVE
+ 236          *            1: RF_SWT1_EN=0, RF_SWT2_EN=1
+ 237          *               GPIO1: RX_ACTIVE, GPIO2: ~RX_ACTIVE
+ 238          * *********************************************************/
+ 239          void Cmt2300_EnableAntennaSwitch(uint8_t nMode)
+ 240          {
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 5   
+
+ 241   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_INT1_CTL);
+ 242   1      
+ 243   1          if(0 == nMode) {
+ 244   2              tmp |= CMT2300_MASK_RF_SWT1_EN;
+ 245   2              tmp &= ~CMT2300_MASK_RF_SWT2_EN;
+ 246   2          }
+ 247   1          else if(1 == nMode) {
+ 248   2              tmp &= ~CMT2300_MASK_RF_SWT1_EN;
+ 249   2              tmp |= CMT2300_MASK_RF_SWT2_EN;
+ 250   2          }
+ 251   1      
+ 252   1          Cmt2300_WriteReg(CMT2300_CUS_INT1_CTL, tmp);
+ 253   1      }
+ 254          
+ 255          /*! ********************************************************
+ 256          * @name    Cmt2300_EnableInterrupt
+ 257          * @desc    Enable interrupt.
+ 258          * @param   nEnable 
+ 259          *            CMT2300_MASK_SL_TMO_EN   |
+ 260          *            CMT2300_MASK_RX_TMO_EN   |
+ 261          *            CMT2300_MASK_TX_DONE_EN  |
+ 262          *            CMT2300_MASK_PREAM_OK_EN |
+ 263          *            CMT2300_MASK_SYNC_OK_EN  |
+ 264          *            CMT2300_MASK_NODE_OK_EN  |
+ 265          *            CMT2300_MASK_CRC_OK_EN   |
+ 266          *            CMT2300_MASK_PKT_DONE_EN
+ 267          * *********************************************************/
+ 268          void Cmt2300_EnableInterrupt(uint8_t nEnable)
+ 269          {
+ 270   1          Cmt2300_WriteReg(CMT2300_CUS_INT_EN, nEnable);
+ 271   1      }
+ 272          
+ 273          /*! ********************************************************
+ 274          * @name    Cmt2300_EnableRxFifoAutoClear
+ 275          * @desc    Auto clear Rx FIFO before entry Rx mode.
+ 276          * @param   bEnable(TRUE): Enable it(default)
+ 277          *          bEnable(FALSE): Disable it
+ 278          * *********************************************************/
+ 279          void Cmt2300_EnableRxFifoAutoClear(bool bEnable)
+ 280          {
+ 281   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_FIFO_CTL);
+ 282   1      
+ 283   1          if(bEnable)
+ 284   1              tmp &= ~CMT2300_MASK_FIFO_AUTO_CLR_DIS;
+ 285   1          else
+ 286   1              tmp |= CMT2300_MASK_FIFO_AUTO_CLR_DIS;
+ 287   1      
+ 288   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CTL, tmp);
+ 289   1      }
+ 290          
+ 291          /*! ********************************************************
+ 292          * @name    Cmt2300_EnableFifoMerge
+ 293          * @desc    Enable FIFO merge.
+ 294          * @param   bEnable(TRUE): use a single 64-byte FIFO for either Tx or Rx
+ 295          *          bEnable(FALSE): use a 32-byte FIFO for Tx and another 32-byte FIFO for Rx(default)
+ 296          * *********************************************************/
+ 297          void Cmt2300_EnableFifoMerge(BOOL bEnable)
+ 298          {
+ 299   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_FIFO_CTL);
+ 300   1      
+ 301   1          if(bEnable)
+ 302   1              tmp |= CMT2300_MASK_FIFO_MERGE_EN;
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 6   
+
+ 303   1          else
+ 304   1              tmp &= ~CMT2300_MASK_FIFO_MERGE_EN;
+ 305   1      
+ 306   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CTL, tmp);
+ 307   1      }
+ 308          
+ 309          /*! ********************************************************
+ 310          * @name    Cmt2300_EnableReadFifo
+ 311          * @desc    Enable SPI to read the FIFO.
+ 312          * *********************************************************/
+ 313          void Cmt2300_EnableReadFifo(void)
+ 314          {
+ 315   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_FIFO_CTL);
+ 316   1          tmp &= ~CMT2300_MASK_SPI_FIFO_RD_WR_SEL; 
+ 317   1          tmp &= ~CMT2300_MASK_FIFO_RX_TX_SEL;
+ 318   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CTL, tmp);
+ 319   1      }
+ 320          
+ 321          /*! ********************************************************
+ 322          * @name    Cmt2300_EnableWriteFifo
+ 323          * @desc    Enable SPI to write the FIFO.
+ 324          * *********************************************************/
+ 325          void Cmt2300_EnableWriteFifo(void)
+ 326          {
+ 327   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_FIFO_CTL);
+ 328   1          tmp |= CMT2300_MASK_SPI_FIFO_RD_WR_SEL;
+ 329   1          tmp |= CMT2300_MASK_FIFO_RX_TX_SEL;
+ 330   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CTL, tmp);
+ 331   1      }
+ 332          
+ 333          /*! ********************************************************
+ 334          * @name    Cmt2300_RestoreFifo
+ 335          * @desc    Restore the FIFO.
+ 336          * *********************************************************/
+ 337          void Cmt2300_RestoreFifo(void)
+ 338          {
+ 339   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CLR, CMT2300_MASK_FIFO_RESTORE);
+ 340   1      }
+ 341          
+ 342          /*! ********************************************************
+ 343          * @name    Cmt2300_ClearFifo
+ 344          * @desc    Clear the Tx FIFO and Rx FIFO.
+ 345          * @return  FIFO flags
+ 346          *            CMT2300_MASK_RX_FIFO_FULL_FLG |
+ 347          *            CMT2300_MASK_RX_FIFO_NMTY_FLG |
+ 348          *            CMT2300_MASK_RX_FIFO_TH_FLG   |
+ 349          *            CMT2300_MASK_RX_FIFO_OVF_FLG  |
+ 350          *            CMT2300_MASK_TX_FIFO_FULL_FLG |
+ 351          *            CMT2300_MASK_TX_FIFO_NMTY_FLG |
+ 352          *            CMT2300_MASK_TX_FIFO_TH_FLG
+ 353          * *********************************************************/
+ 354          uint8_t Cmt2300_ClearFifo(void)
+ 355          {
+ 356   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_FIFO_FLAG);
+ 357   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CLR, CMT2300_MASK_FIFO_CLR_RX | CMT2300_MASK_FIFO_CLR_TX);
+ 358   1          return tmp;
+ 359   1      }
+ 360          
+ 361          /*! ********************************************************
+ 362          * @name    Cmt2300_ClearInterruptFlags
+ 363          * @desc    Clear all interrupt flags.
+ 364          * @return  Some interrupt flags
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 7   
+
+ 365          *            CMT2300_MASK_SL_TMO_EN    |
+ 366          *            CMT2300_MASK_RX_TMO_EN    |
+ 367          *            CMT2300_MASK_TX_DONE_EN   |
+ 368          *            CMT2300_MASK_PREAM_OK_FLG |
+ 369          *            CMT2300_MASK_SYNC_OK_FLG  |
+ 370          *            CMT2300_MASK_NODE_OK_FLG  |
+ 371          *            CMT2300_MASK_CRC_OK_FLG   |
+ 372          *            CMT2300_MASK_PKT_OK_FLG
+ 373          * *********************************************************/
+ 374          uint8_t Cmt2300_ClearInterruptFlags(void)
+ 375          {
+ 376   1          uint8_t nFlag1, nFlag2;
+ 377   1          uint8_t nClr1 = 0;
+ 378   1          uint8_t nClr2 = 0;
+ 379   1          uint8_t nRet  = 0;
+ 380   1          uint8_t nIntPolar;
+ 381   1          
+ 382   1          nIntPolar = Cmt2300_ReadReg(CMT2300_CUS_INT1_CTL);
+ 383   1          nIntPolar = (nIntPolar & CMT2300_MASK_INT_POLAR) ?1 :0;
+ 384   1      
+ 385   1          nFlag1 = Cmt2300_ReadReg(CMT2300_CUS_INT_FLAG);
+ 386   1          nFlag2 = Cmt2300_ReadReg(CMT2300_CUS_INT_CLR1);
+ 387   1          
+ 388   1          if(nIntPolar) {
+ 389   2              /* Interrupt flag active-low */
+ 390   2              nFlag1 = ~nFlag1;
+ 391   2              nFlag2 = ~nFlag2;
+ 392   2          }
+ 393   1      
+ 394   1          if(CMT2300_MASK_LBD_FLG & nFlag1) {
+ 395   2              nClr2 |= CMT2300_MASK_LBD_CLR;         /* Clear LBD_FLG */
+ 396   2          }
+ 397   1      
+ 398   1          if(CMT2300_MASK_COL_ERR_FLG & nFlag1) {
+ 399   2              nClr2 |= CMT2300_MASK_PKT_DONE_CLR;    /* Clear COL_ERR_FLG by PKT_DONE_CLR */
+ 400   2          }
+ 401   1      
+ 402   1          if(CMT2300_MASK_PKT_ERR_FLG & nFlag1) {
+ 403   2              nClr2 |= CMT2300_MASK_PKT_DONE_CLR;    /* Clear PKT_ERR_FLG by PKT_DONE_CLR */
+ 404   2          }
+ 405   1      
+ 406   1          if(CMT2300_MASK_PREAM_OK_FLG & nFlag1) {
+ 407   2              nClr2 |= CMT2300_MASK_PREAM_OK_CLR;    /* Clear PREAM_OK_FLG */
+ 408   2              nRet  |= CMT2300_MASK_PREAM_OK_FLG;    /* Return PREAM_OK_FLG */
+ 409   2          }
+ 410   1      
+ 411   1          if(CMT2300_MASK_SYNC_OK_FLG & nFlag1) {
+ 412   2              nClr2 |= CMT2300_MASK_SYNC_OK_CLR;    /* Clear SYNC_OK_FLG */
+ 413   2              nRet  |= CMT2300_MASK_SYNC_OK_FLG;    /* Return SYNC_OK_FLG */
+ 414   2          }
+ 415   1      
+ 416   1          if(CMT2300_MASK_NODE_OK_FLG & nFlag1) {
+ 417   2              nClr2 |= CMT2300_MASK_NODE_OK_CLR;    /* Clear NODE_OK_FLG */
+ 418   2              nRet  |= CMT2300_MASK_NODE_OK_FLG;    /* Return NODE_OK_FLG */
+ 419   2          }
+ 420   1      
+ 421   1          if(CMT2300_MASK_CRC_OK_FLG & nFlag1) {
+ 422   2              nClr2 |= CMT2300_MASK_CRC_OK_CLR;    /* Clear CRC_OK_FLG */
+ 423   2              nRet  |= CMT2300_MASK_CRC_OK_FLG;    /* Return CRC_OK_FLG */
+ 424   2          }
+ 425   1      
+ 426   1          if(CMT2300_MASK_PKT_OK_FLG & nFlag1) {
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 8   
+
+ 427   2              nClr2 |= CMT2300_MASK_PKT_DONE_CLR;  /* Clear PKT_OK_FLG */
+ 428   2              nRet  |= CMT2300_MASK_PKT_OK_FLG;    /* Return PKT_OK_FLG */
+ 429   2          }    
+ 430   1      
+ 431   1          if(CMT2300_MASK_SL_TMO_FLG & nFlag2) {
+ 432   2              nClr1 |= CMT2300_MASK_SL_TMO_CLR;    /* Clear SL_TMO_FLG */
+ 433   2              nRet  |= CMT2300_MASK_SL_TMO_EN;     /* Return SL_TMO_FLG by SL_TMO_EN */
+ 434   2          }
+ 435   1      
+ 436   1          if(CMT2300_MASK_RX_TMO_FLG & nFlag2) {
+ 437   2              nClr1 |= CMT2300_MASK_RX_TMO_CLR;    /* Clear RX_TMO_FLG */
+ 438   2              nRet  |= CMT2300_MASK_RX_TMO_EN;     /* Return RX_TMO_FLG by RX_TMO_EN */
+ 439   2          }
+ 440   1      
+ 441   1          if(CMT2300_MASK_TX_DONE_FLG & nFlag2) {
+ 442   2              nClr1 |= CMT2300_MASK_TX_DONE_CLR;   /* Clear TX_DONE_FLG */
+ 443   2              nRet  |= CMT2300_MASK_TX_DONE_EN;    /* Return TX_DONE_FLG by TX_DONE_EN */
+ 444   2          }
+ 445   1          
+ 446   1          Cmt2300_WriteReg(CMT2300_CUS_INT_CLR1, nClr1);
+ 447   1          Cmt2300_WriteReg(CMT2300_CUS_INT_CLR2, nClr2);
+ 448   1      
+ 449   1          if(nIntPolar) {
+ 450   2              /* Interrupt flag active-low */
+ 451   2              nRet = ~nRet;
+ 452   2          }
+ 453   1      
+ 454   1          return nRet;
+ 455   1      }
+ 456          
+ 457          /*! ********************************************************
+ 458          * @name    Cmt2300_ConfigTxDin
+ 459          * @desc    Used to select whether to use GPIO1 or GPIO2 or GPIO3
+ 460          *          as DIN in the direct mode. It only takes effect when 
+ 461          *          call Cmt2300_EnableTxDin(TRUE) in the direct mode.
+ 462          * @param   nDinSel
+ 463          *            CMT2300_TX_DIN_SEL_GPIO1
+ 464          *            CMT2300_TX_DIN_SEL_GPIO2
+ 465          *            CMT2300_TX_DIN_SEL_GPIO3
+ 466          * *********************************************************/
+ 467          void Cmt2300_ConfigTxDin(uint8_t nDinSel)
+ 468          {
+ 469   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_FIFO_CTL);
+ 470   1          tmp &= ~CMT2300_MASK_TX_DIN_SEL;
+ 471   1          tmp |= nDinSel;
+ 472   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CTL, tmp);
+ 473   1      }
+ 474          
+ 475          /*! ********************************************************
+ 476          * @name    Cmt2300_EnableTxDin
+ 477          * @desc    Used to change GPIO1/GPIO2/GPIO3 between DOUT and DIN.
+ 478          * @param   bEnable(TRUE): used as DIN
+ 479          *          bEnable(FALSE): used as DOUT(default)
+ 480          * *********************************************************/
+ 481          void Cmt2300_EnableTxDin(bool bEnable)
+ 482          {
+ 483   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_FIFO_CTL);
+ 484   1      
+ 485   1          if(bEnable)
+ 486   1              tmp |= CMT2300_MASK_TX_DIN_EN;
+ 487   1          else
+ 488   1              tmp &= ~CMT2300_MASK_TX_DIN_EN;
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 9   
+
+ 489   1      
+ 490   1          Cmt2300_WriteReg(CMT2300_CUS_FIFO_CTL, tmp);
+ 491   1      }
+ 492          
+ 493          /*! ********************************************************
+ 494          * @name    Cmt2300_EnableTxDinInvert
+ 495          * @desc    Used to invert DIN data in direct mode.
+ 496          * @param   bEnable(TRUE): invert DIN
+ 497          *          bEnable(FALSE): not invert DIN(default)
+ 498          * *********************************************************/
+ 499          void Cmt2300_EnableTxDinInvert(bool bEnable)
+ 500          {
+ 501   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_INT2_CTL);
+ 502   1      
+ 503   1          if(bEnable)
+ 504   1              tmp |= CMT2300_MASK_TX_DIN_INV;
+ 505   1          else
+ 506   1              tmp &= ~CMT2300_MASK_TX_DIN_INV;
+ 507   1      
+ 508   1          Cmt2300_WriteReg(CMT2300_CUS_INT2_CTL, tmp);
+ 509   1      }
+ 510          
+ 511          /*! ********************************************************
+ 512          * @name    Cmt2300_IsExist
+ 513          * @desc    Chip indentify.
+ 514          * @return  TRUE: chip is exist, FALSE: chip not found
+ 515          * *********************************************************/
+ 516          bool Cmt2300_IsExist(void)
+ 517          {
+ 518   1          uint8_t back, dat;
+ 519   1      
+ 520   1          back = Cmt2300_ReadReg(CMT2300_CUS_PKT20);
+ 521   1          Cmt2300_WriteReg(CMT2300_CUS_PKT20, 0xAA);
+ 522   1      
+ 523   1          dat = Cmt2300_ReadReg(CMT2300_CUS_PKT20);
+ 524   1          Cmt2300_WriteReg(CMT2300_CUS_PKT20, back);
+ 525   1      
+ 526   1          if(0xAA==dat)
+ 527   1              return TRUE;
+ 528   1          else
+ 529   1              return FALSE;
+ 530   1      }
+ 531          
+ 532          /*! ********************************************************
+ 533          * @name    Cmt2300_GetRssiCode
+ 534          * @desc    Get RSSI code.
+ 535          * @return  RSSI code
+ 536          * *********************************************************/
+ 537          uint8_t Cmt2300_GetRssiCode(void)
+ 538          {
+ 539   1          return Cmt2300_ReadReg(CMT2300_CUS_RSSI_CODE);
+ 540   1      }
+ 541          
+ 542          /*! ********************************************************
+ 543          * @name    Cmt2300_GetRssiDBm
+ 544          * @desc    Get RSSI dBm.
+ 545          * @return  dBm
+ 546          * *********************************************************/
+ 547          int Cmt2300_GetRssiDBm(void)
+ 548          {
+ 549   1          return (int)Cmt2300_ReadReg(CMT2300_CUS_RSSI_DBM) - 128;
+ 550   1      }
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 10  
+
+ 551          
+ 552          /*! ********************************************************
+ 553          * @name    Cmt2300_SetFrequencyChannel
+ 554          * @desc    This defines up to 255 frequency channel
+ 555          *          for fast frequency hopping operation.
+ 556          * @param   nChann: the frequency channel
+ 557          * *********************************************************/
+ 558          void Cmt2300_SetFrequencyChannel(uint8_t nChann)
+ 559          {
+ 560   1          Cmt2300_WriteReg(CMT2300_CUS_FREQ_CHNL, nChann);
+ 561   1      }
+ 562          
+ 563          /*! ********************************************************
+ 564          * @name    Cmt2300_SetFrequencyStep
+ 565          * @desc    This defines the frequency channel step size 
+ 566          *          for fast frequency hopping operation. 
+ 567          *          One step size is 2.5 kHz.
+ 568          * @param   nOffset: the frequency step
+ 569          * *********************************************************/
+ 570          void Cmt2300_SetFrequencyStep(uint8_t nOffset)
+ 571          {
+ 572   1          Cmt2300_WriteReg(CMT2300_CUS_FREQ_OFS, nOffset);
+ 573   1      }
+ 574          
+ 575          /*! ********************************************************
+ 576          * @name    Cmt2300_SetPayloadLength
+ 577          * @desc    Set payload length.
+ 578          * @param   nLength
+ 579          * *********************************************************/
+ 580          void Cmt2300_SetPayloadLength(uint16_t nLength)
+ 581          { 
+ 582   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_PKT14);
+ 583   1          
+ 584   1          tmp &= ~CMT2300_MASK_PAYLOAD_LENG_10_8;
+ 585   1          tmp |= (nLength >> 4) & CMT2300_MASK_PAYLOAD_LENG_10_8;
+ 586   1          Cmt2300_WriteReg(CMT2300_CUS_PKT14, tmp);
+ 587   1          
+ 588   1          tmp = nLength & CMT2300_MASK_PAYLOAD_LENG_7_0;
+ 589   1          Cmt2300_WriteReg(CMT2300_CUS_PKT15, tmp);
+ 590   1      }
+ 591          
+ 592          /*! ********************************************************
+ 593          * @name    Cmt2300_EnableLfosc
+ 594          * @desc    If you need use sleep timer, you should enable LFOSC.
+ 595          * @param   bEnable(TRUE): Enable it(default)
+ 596          *          bEnable(FALSE): Disable it
+ 597          * *********************************************************/
+ 598          void Cmt2300_EnableLfosc(bool bEnable)
+ 599          {
+ 600   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_SYS2);
+ 601   1          
+ 602   1          if(bEnable) {
+ 603   2              tmp |= CMT2300_MASK_LFOSC_RECAL_EN;
+ 604   2              tmp |= CMT2300_MASK_LFOSC_CAL1_EN;
+ 605   2              tmp |= CMT2300_MASK_LFOSC_CAL2_EN;
+ 606   2          }
+ 607   1          else {
+ 608   2              tmp &= ~CMT2300_MASK_LFOSC_RECAL_EN;
+ 609   2              tmp &= ~CMT2300_MASK_LFOSC_CAL1_EN;
+ 610   2              tmp &= ~CMT2300_MASK_LFOSC_CAL2_EN;
+ 611   2          }
+ 612   1          
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 11  
+
+ 613   1          Cmt2300_WriteReg(CMT2300_CUS_SYS2, tmp);
+ 614   1      }
+ 615          
+ 616          /*! ********************************************************
+ 617          * @name    Cmt2300_EnableLfoscOutput
+ 618          * @desc    LFOSC clock is output via GPIO3.
+ 619          * @param   bEnable(TRUE): Enable it
+ 620          *          bEnable(FALSE): Disable it(default)
+ 621          * *********************************************************/
+ 622          void Cmt2300_EnableLfoscOutput(bool bEnable)
+ 623          {
+ 624   1          uint8_t tmp = Cmt2300_ReadReg(CMT2300_CUS_INT2_CTL);
+ 625   1          
+ 626   1          if(bEnable)
+ 627   1              tmp |= CMT2300_MASK_LFOSC_OUT_EN;
+ 628   1          else
+ 629   1              tmp &= ~CMT2300_MASK_LFOSC_OUT_EN;
+ 630   1          
+ 631   1          Cmt2300_WriteReg(CMT2300_CUS_INT2_CTL, tmp);
+ 632   1      }
+ 633          
+ 634          /*! ********************************************************
+ 635          * @name    Cmt2300_Init
+ 636          * @desc    Initialize chip status.
+ 637          * *********************************************************/
+ 638          void Cmt2300_Init(void)
+ 639          {
+ 640   1          uint8_t tmp;
+ 641   1      
+ 642   1          Cmt2300_SoftReset();
+ 643   1          delay_ms(20);
+ 644   1          
+ 645   1          Cmt2300_GoStby();
+ 646   1      
+ 647   1          tmp  = Cmt2300_ReadReg(CMT2300_CUS_MODE_STA);
+ 648   1          tmp |= CMT2300_MASK_CFG_RETAIN;         /* Enable CFG_RETAIN */
+ 649   1          tmp &= ~CMT2300_MASK_RSTN_IN_EN;        /* Disable RSTN_IN */
+ 650   1          Cmt2300_WriteReg(CMT2300_CUS_MODE_STA, tmp);
+ 651   1          
+ 652   1          Cmt2300_EnableLfosc(FALSE);             /* Diable LFOSC */
+ 653   1      
+ 654   1          Cmt2300_ClearInterruptFlags();
+ 655   1      }
+ 656          
+ 657          /*! ********************************************************
+ 658          * @name    Cmt2300_ConfigRegBank
+ 659          * @desc    Config one register bank.
+ 660          * *********************************************************/
+ 661          bool Cmt2300_ConfigRegBank(uint8_t base_addr, const uint8_t bank[], uint8_t len)
+ 662          {
+ 663   1          uint8_t i;
+ 664   1          for(i=0; i<len; i++)
+ 665   1              Cmt2300_WriteReg(i+base_addr, bank[i]);
+ 666   1      
+ 667   1          return TRUE;
+ 668   1      }
+ 669          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1219    ----
+   CONSTANT SIZE    =   ----    ----
+C51 COMPILER V9.56.0.0   CMT2300                                                           10/19/2018 23:53:31 PAGE 12  
+
+   XDATA SIZE       =   ----      37
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

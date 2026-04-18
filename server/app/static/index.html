@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>红外控制中心</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">ESP32-C3-MINI · IR HUB</p>
+          <h1>家庭红外控制中心</h1>
+          <p class="subtitle">学习遥控器按键，保存命令，并在手机上直接控制电视和衣杆升降器。</p>
+        </div>
+        <button id="refreshDevicesBtn" class="secondary-btn">刷新设备</button>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <div class="card-title-row">
+            <h2>设备状态</h2>
+            <span id="deviceCountBadge" class="badge">0 台</span>
+          </div>
+          <div id="deviceList" class="stack"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>学习红外</h2>
+            <span id="learnStatusBadge" class="badge">待机</span>
+          </div>
+          <form id="learnForm" class="stack">
+            <label>
+              <span>ESP 设备</span>
+              <select id="learnDeviceId" required></select>
+            </label>
+            <label>
+              <span>超时时间 (ms)</span>
+              <input id="timeoutMs" type="number" min="1000" max="60000" value="12000" />
+            </label>
+            <button class="primary-btn" type="submit">开始学习</button>
+          </form>
+          <div id="learnResult" class="result-panel empty">等待录入</div>
+          <form id="saveCommandForm" class="stack hidden">
+            <label>
+              <span>设备类型</span>
+              <select id="deviceType">
+                <option value="tv">电视</option>
+                <option value="clothes_rod">衣杆</option>
+              </select>
+            </label>
+            <label>
+              <span>指令名称</span>
+              <input id="commandName" maxlength="64" placeholder="例如：电源 / 上升" required />
+            </label>
+            <label>
+              <span>预置槽位</span>
+              <input id="slotKey" maxlength="64" placeholder="可选，例如 power / up" />
+            </label>
+            <label>
+              <span>重复发送次数</span>
+              <input id="repeatCount" type="number" min="1" max="10" value="1" />
+            </label>
+            <button class="primary-btn" type="submit">保存为可执行指令</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>快捷控制</h2>
+            <span class="badge">移动端优先</span>
+          </div>
+          <div class="stack">
+            <label>
+              <span>控制目标 ESP</span>
+              <select id="controlDeviceId"></select>
+            </label>
+            <div>
+              <h3>电视</h3>
+              <div id="tvButtons" class="button-grid"></div>
+            </div>
+            <div>
+              <h3>衣杆</h3>
+              <div id="rodButtons" class="button-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>指令库</h2>
+            <button id="refreshCommandsBtn" class="secondary-btn">刷新指令</button>
+          </div>
+          <div id="commandList" class="stack"></div>
+        </section>
+
+        <section class="card card-wide">
+          <div class="card-title-row">
+            <h2>最近日志</h2>
+            <button id="refreshLogsBtn" class="secondary-btn">刷新日志</button>
+          </div>
+          <div id="logList" class="stack"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

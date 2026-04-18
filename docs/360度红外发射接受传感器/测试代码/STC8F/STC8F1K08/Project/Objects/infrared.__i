@@ -1,0 +1,1 @@
+"..\Hardware\src\infrared.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(..\Hardware\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\infrared.lst) OBJECT(.\Objects\infrared.obj)

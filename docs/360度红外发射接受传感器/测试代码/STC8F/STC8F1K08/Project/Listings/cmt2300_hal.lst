@@ -1,0 +1,85 @@
+C51 COMPILER V9.56.0.0   CMT2300_HAL                                                       10/19/2018 23:53:31 PAGE 1   
+
+
+C51 COMPILER V9.56.0.0, COMPILATION OF MODULE CMT2300_HAL
+OBJECT MODULE PLACED IN .\Objects\cmt2300_hal.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE ..\CMT2300\src\cmt2300_hal.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Ha
+                    -rdware\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\cmt2300_hal.lst) OBJECT(.\Objects\cmt2300_hal.obj)
+
+line level    source
+
+   1          #include "cmt2300_hal.h"
+   2          //#include "spi.h"
+   3          /*! ********************************************************
+   4          * @name    Cmt2300_InitGpio
+   5          * @desc    Initializes the CMT2300 interface GPIOs.
+   6          * *********************************************************/
+   7          void Cmt2300_InitGpio(void)
+   8          {
+   9   1          cmt_spi3_init();
+  10   1      }
+  11          
+  12          /*! ********************************************************
+  13          * @name    Cmt2300_ReadReg
+  14          * @desc    Read the CMT2300 register at the specified address.
+  15          * @param   addr: register address
+  16          * @return  Register value
+  17          * *********************************************************/
+  18          uint8_t Cmt2300_ReadReg(uint8_t addr)
+  19          {
+  20   1          uint8_t dat = 0xFF;
+  21   1          cmt_spi3_read(addr, &dat);
+  22   1              
+  23   1          return dat;
+  24   1      }
+  25          
+  26          /*! ********************************************************
+  27          * @name    Cmt2300_WriteReg
+  28          * @desc    Write the CMT2300 register at the specified address.
+  29          * @param   addr: register address
+  30          *          dat: register value
+  31          * *********************************************************/
+  32          void Cmt2300_WriteReg(uint8_t addr, uint8_t dat)
+  33          {
+  34   1          cmt_spi3_write(addr, dat);
+  35   1      }
+  36          
+  37          /*! ********************************************************
+  38          * @name    Cmt2300_ReadFifo
+  39          * @desc    Reads the contents of the CMT2300 FIFO.
+  40          * @param   buf: buffer where to copy the FIFO read data
+  41          *          len: number of bytes to be read from the FIFO
+  42          * *********************************************************/
+  43          void Cmt2300_ReadFifo(uint8_t buf[], uint16_t len)
+  44          {
+  45   1          cmt_spi3_read_fifo(buf, len);
+  46   1      }
+  47          
+  48          /*! ********************************************************
+  49          * @name    Cmt2300_WriteFifo
+  50          * @desc    Writes the buffer contents to the CMT2300 FIFO.
+  51          * @param   buf: buffer containing data to be put on the FIFO
+  52          *          len: number of bytes to be written to the FIFO
+  53          * *********************************************************/
+  54          void Cmt2300_WriteFifo(const uint8_t buf[], uint16_t len)
+C51 COMPILER V9.56.0.0   CMT2300_HAL                                                       10/19/2018 23:53:31 PAGE 2   
+
+  55          {
+  56   1          cmt_spi3_write_fifo(buf, len);
+  57   1      }
+  58          
+  59          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     33    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----       1
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

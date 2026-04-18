@@ -1,0 +1,44 @@
+C51 COMPILER V9.56.0.0   IO_CTRL                                                           10/19/2018 23:53:30 PAGE 1   
+
+
+C51 COMPILER V9.56.0.0, COMPILATION OF MODULE IO_CTRL
+OBJECT MODULE PLACED IN .\Objects\io_ctrl.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE ..\Hardware\src\io_ctrl.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(..\Hardw
+                    -are\inc;..\App;..\CMT2300\inc) DEBUG OBJECTEXTEND PRINT(.\Listings\io_ctrl.lst) OBJECT(.\Objects\io_ctrl.obj)
+
+line level    source
+
+   1          #include "io_ctrl.h"
+*** WARNING C318 IN LINE 1 OF ..\Hardware\src\io_ctrl.c: can't open file 'io_ctrl.h'
+   2          #include "timer0.h"
+   3          sbit CTRL1 = P1^6;
+   4          sbit CTRL2 = P1^7;
+   5          
+   6          void IO_Init(void) {
+   7   1              CTRL1 = 1;
+   8   1              CTRL2 = 1;
+   9   1      }
+  10          
+  11          void IO_Control(void) {
+  12   1              CTRL1 = 0;
+  13   1              delay_ms(50);
+  14   1              CTRL2 = 0;
+  15   1              delay_ms(100);
+  16   1              CTRL2 = 1;
+  17   1              delay_ms(50);
+  18   1              CTRL1 = 1;
+  19   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     47    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  1 WARNING(S),  0 ERROR(S)
